@@ -185,7 +185,7 @@ export default function Dashboard() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/portfolio', {
+      const res = await fetch('/stock/api/portfolio', {
         cache: 'no-store',
         signal: controller.signal,
       });
@@ -217,7 +217,7 @@ export default function Dashboard() {
   const handleDelete = async (item: PortfolioItem) => {
     if (!confirm(`Are you sure you want to delete ${item.Ticker} (${item.Broker})?`)) return;
     try {
-      const res = await fetch("/api/portfolio", {
+      const res = await fetch("/stock/api/portfolio", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "delete", payload: item }),

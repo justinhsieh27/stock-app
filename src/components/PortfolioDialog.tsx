@@ -112,7 +112,7 @@ export function PortfolioDialog({
     }
 
     try {
-      const res = await fetch("/api/portfolio", {
+      const res = await fetch("/stock/api/portfolio", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
